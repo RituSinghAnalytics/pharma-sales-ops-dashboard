@@ -1,0 +1,25 @@
+-- Dashboard measures
+
+dim_region = DISTINCT(dim_geography[region])
+
+Total Revenue = SUM(vw_fact_sales[net_revenue])
+
+Target Revenue = SUM(fact_targets[target_revenue])
+
+Achievement % = DIVIDE([Total Revenue], [Target Revenue])
+
+Total Orders = DISTINCTCOUNT(vw_fact_sales[order_id])
+
+Total Gross Margin = SUM(vw_fact_sales[gross_margin])
+
+Gross Margin % = DIVIDE([Total Gross Margin], [Total Revenue])
+
+Return Rate % = DIVIDE(CALCULATE(COUNTROWS(vw_fact_sales), vw_fact_sales[return_flag] IN {"Yes", "Y"}), COUNTROWS(vw_fact_sales))
+
+Avg Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+Revenue vs Target Gap = [Total Revenue] - [Target Revenue]
+
+Revenue LY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[date]))
+
+YoY Growth % = DIVIDE([Total Revenue] - [Revenue LY], [Revenue LY])
